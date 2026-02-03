@@ -8,5 +8,5 @@ export const config = {
   CA_CERT_PATH: "./certs/ca-cert.pem",
   
   API_TIMEOUT: 55000,
-  SKIP_TLS_VERIFY: false,
+  SKIP_TLS_VERIFY: true, // Enable for demo when certificates are not available
 };
