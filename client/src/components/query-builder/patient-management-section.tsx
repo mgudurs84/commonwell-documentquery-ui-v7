@@ -110,8 +110,8 @@ export function PatientManagementSection({
           Look up patient links or delete a patient from CommonWell. Requires a valid JWT token.
         </p>
 
-        <div className="grid grid-cols-2 gap-4">
-          <div className="space-y-2">
+        <div className="space-y-3">
+          <div className="space-y-1.5">
             <Label htmlFor="mgmt-patient-id" className="text-sm font-medium">
               Patient ID <span className="text-destructive">*</span>
             </Label>
@@ -128,7 +128,7 @@ export function PatientManagementSection({
             />
           </div>
 
-          <div className="space-y-2">
+          <div className="space-y-1.5">
             <Label htmlFor="mgmt-aaid" className="text-sm font-medium">
               Assigning Authority ID <span className="text-destructive">*</span>
             </Label>
@@ -146,12 +146,12 @@ export function PatientManagementSection({
           </div>
         </div>
 
-        <div className="flex gap-2">
+        <div className="flex flex-col gap-2">
           <Button
             variant="outline"
             onClick={handleGetLinks}
             disabled={getPatientLinksMutation.isPending || !canOperate}
-            className="flex-1"
+            className="w-full"
             data-testid="button-get-patient-links"
           >
             {getPatientLinksMutation.isPending ? (
@@ -167,6 +167,7 @@ export function PatientManagementSection({
               variant="destructive"
               onClick={() => setShowDeleteConfirm(true)}
               disabled={deletePatientMutation.isPending || !canOperate}
+              className="w-full"
               data-testid="button-delete-patient-init"
             >
               <Trash2 className="h-4 w-4 mr-2" />
@@ -178,18 +179,20 @@ export function PatientManagementSection({
                 variant="destructive"
                 onClick={handleDeletePatient}
                 disabled={deletePatientMutation.isPending}
+                className="flex-1"
                 data-testid="button-delete-patient-confirm"
               >
                 {deletePatientMutation.isPending ? (
                   <Loader2 className="h-4 w-4 mr-2 animate-spin" />
                 ) : (
-                  "Confirm Delete"
+                  "Confirm"
                 )}
               </Button>
               <Button
                 variant="outline"
                 onClick={() => setShowDeleteConfirm(false)}
                 disabled={deletePatientMutation.isPending}
+                className="flex-1"
                 data-testid="button-delete-patient-cancel"
               >
                 Cancel
